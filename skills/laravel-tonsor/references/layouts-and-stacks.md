@@ -10,8 +10,7 @@
    <html>
    <head>
        <title>{{ $title ?? 'App' }}</title>
-       @fonts
-       @vite(['resources/css/app.css', 'resources/js/app.js'])
+       {{-- Project stylesheets / scripts --}}
        @stack('styles')
    </head>
    <body>
@@ -105,8 +104,8 @@
   @endPushIf
   ```
 
-## 3. Vite & Fonts
+## 3. Vite Assets (Only If Configured)
+
+Only add `@vite` if the project already uses Vite (check `vite.config.js` and existing layouts):
 
 - `@vite('resources/js/app.js')` or `@vite(['resources/css/app.css', 'resources/js/app.js'])`
-- `@viteReactRefresh` (place before `@vite` when using React Fast Refresh)
-- `@fonts` or `@fonts('sans')` / `@fonts(['sans', 'mono'])` (renders Vite font preload links & CSS)

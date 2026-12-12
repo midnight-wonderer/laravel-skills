@@ -47,9 +47,9 @@ $componentHtml = Blade::renderComponent(new Alert('error', 'Failed'));
 
 > Never concatenate untrusted user input into the template string passed to `Blade::render()`—it compiles and executes as PHP. Pass untrusted values in the `$data` array and render them with `{{ }}`.
 
-## 3. Extending Blade (`AppServiceProvider::boot()`)
+## 3. Extending Blade (Only When Components/Helpers Aren't Enough)
 
-After adding or changing custom directives, run `php artisan view:clear -n` so cached views recompile.
+Register in `AppServiceProvider::boot()`, then run `php artisan view:clear -n` so cached views recompile.
 
 - **Custom directive:**
   ```php

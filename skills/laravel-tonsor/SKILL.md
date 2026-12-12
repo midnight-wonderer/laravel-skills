@@ -22,6 +22,7 @@ Use Blade to compose views, components, layouts, and forms cleanly without diggi
 4. **Place `@stack` after its `@push` calls:** `@stack('scripts')` renders only what was already pushed before that line executes—put it near `</body>` if body components push to it.
 5. **Know which conditionals close with `@endif`:** `@hasSection`, `@sectionMissing`, and `@hasStack` have no `@end...` counterpart—close them with `@endif`.
 6. **Prevent RCE & cache-path bugs:** Never interpolate untrusted input into `Blade::render()` or `new RawTemplate()` (pass data via the second arg). Avoid `__DIR__` / `__FILE__` in Blade views (they resolve to `storage/framework/views`).
+7. **Match existing project setup:** Inspect existing layouts and views first—don't introduce `@vite`, `AppServiceProvider` registrations, or custom directives unless the project already uses them or the user asks.
 
 ## Quick Task Router
 
@@ -32,7 +33,7 @@ Use Blade to compose views, components, layouts, and forms cleanly without diggi
 | Loops, conditional classes, ARIA booleans | `@forelse` + `$loop`, `@class`, `@style`, `@bool` | [directives.md](./references/directives.md) |
 | Include subviews or collections | `@include`, `@includeWhen`, `@includeIsolated`, `@each`, `@once` | [directives.md](./references/directives.md) |
 | Build components, props, `$attributes`, slots | `<x-...>`, `@props`, `@aware`, `<x-slot:name>` | [components.md](./references/components.md) |
-| Page layouts, asset stacks, Vite/fonts | `<x-layout>` or `@extends`/`@section`/`@yield`, `@stack`, `@vite` | [layouts-and-stacks.md](./references/layouts-and-stacks.md) |
+| Page layouts & asset stacks | `<x-layout>` or `@extends`/`@section`/`@yield`, `@stack` | [layouts-and-stacks.md](./references/layouts-and-stacks.md) |
 | Forms, CSRF, method spoofing, errors, states | `@csrf`, `@method('PUT')`, `@error`, `@checked`, `@selected` | [forms.md](./references/forms.md) |
 | Partial responses, inline render, custom Blade | `@fragment`, `Blade::render()`, `Blade::directive()`, `Blade::if()` | [advanced.md](./references/advanced.md) |
 | Scaffold or cache/clear views (non-interactive) | `php artisan make:view pages.about -n` / `make:component Alert -n` / `view:cache -n` / `view:clear -n` | — |

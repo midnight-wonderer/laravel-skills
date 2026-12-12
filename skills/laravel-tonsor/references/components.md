@@ -114,7 +114,7 @@ Any attribute not declared in `__construct` or `@props` lands in `$attributes`:
   }
   ```
   Or return a `Closure`: `fn (array $data) => new RawTemplate('...')` where `$data` contains `componentName`, `attributes`, and `slot` (treat `$data` as untrusted—never interpolate it into the template string).
-- **Register paths/namespaces (in `AppServiceProvider::boot()`):**
+- **Register custom paths/namespaces (in `AppServiceProvider::boot()`, only when components live outside default directories):**
   - `Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');` -> `<x-dashboard::panel />`
   - `Blade::anonymousComponentNamespace('mail.components', 'mail');`
   - `Blade::component(Alert::class, 'alert');`
