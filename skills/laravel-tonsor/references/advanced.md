@@ -47,19 +47,9 @@ $componentHtml = Blade::renderComponent(new Alert('error', 'Failed'));
 
 > Never concatenate untrusted user input into the template string passed to `Blade::render()`—it compiles and executes as PHP. Pass untrusted values in the `$data` array and render them with `{{ }}`.
 
-## 3. Service Injection
+## 3. Extending Blade (`AppServiceProvider::boot()`)
 
-Resolve a container binding directly in a template:
-
-```blade
-@inject('metrics', 'App\Services\MetricsService')
-
-<div>Monthly Revenue: {{ $metrics->monthlyRevenue() }}</div>
-```
-
-## 4. Extending Blade (`AppServiceProvider::boot()`)
-
-After adding or changing custom directives, run `php artisan view:clear` so cached views recompile.
+After adding or changing custom directives, run `php artisan view:clear -n` so cached views recompile.
 
 - **Custom directive:**
   ```php
@@ -85,10 +75,3 @@ After adding or changing custom directives, run `php artisan view:clear` so cach
   });
   ```
   Automatically registers `@disk('local')`, `@elsedisk('s3')`, `@unlessdisk('local')`, `@else`, and `@enddisk`.
-
-## 5. Artisan View Commands (Non-Interactive)
-
-- `php artisan make:view pages.about -n`
-- `php artisan make:component Alert -n` (`--view` for anonymous, `--inline` for `RawTemplate`)
-- `php artisan view:cache -n` (precompile all views)
-- `php artisan view:clear -n` (clear compiled views in `storage/framework/views`)

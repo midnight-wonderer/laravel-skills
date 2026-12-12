@@ -1,4 +1,4 @@
-# Layouts, Forms, Assets & Stacks
+# Layouts, Stacks & Assets
 
 ## 1. Building Layouts
 
@@ -65,38 +65,9 @@
   - `@sectionMissing('sidebar') ... @endif`
 - **Section ending variants:** `@endsection` / `@stop` (save), `@overwrite` (replace previous), `@append` (append to previous).
 
-## 2. Forms & Validation Errors
+## 2. Stacks
 
-```blade
-<form method="POST" action="/posts/{{ $post->id }}">
-    @csrf
-    @method('PUT')
-
-    <label for="title">Title</label>
-    <input
-        id="title"
-        name="title"
-        type="text"
-        value="{{ old('title', $post->title) }}"
-        @class(['border-red-500' => $errors->has('title')])
-    />
-    @error('title')
-        <p class="text-red-500">{{ $message }}</p>
-    @enderror
-
-    <input type="checkbox" name="published" value="1" @checked(old('published', $post->published)) />
-
-    <button type="submit">Save</button>
-</form>
-```
-
-- **`@csrf`:** Hidden `_token` input.
-- **`@method('PUT')`:** Hidden `_method` input for `PUT`, `PATCH`, or `DELETE`.
-- **`@error('field')` / `@error('email', 'login')`:** Checks `$errors` (or named bag `'login'`), exposes `$message`, and supports `@else` before `@enderror`.
-
-## 3. Stacks & Assets
-
-- **Render stack:** `@stack('scripts')` (put near `</body>` if components inside `<body>` push to it).
+- **Render stack:** `@stack('scripts')` (place near `</body>` if components inside `<body>` push to it).
 - **Check if non-empty (closes with `@endif`):**
   ```blade
   @hasStack('scripts')
@@ -133,7 +104,9 @@
       <script src="/basic.js"></script>
   @endPushIf
   ```
-- **Vite & Fonts:**
-  - `@vite('resources/js/app.js')` or `@vite(['resources/css/app.css', 'resources/js/app.js'])`
-  - `@viteReactRefresh` (place before `@vite` when using React Fast Refresh)
-  - `@fonts` or `@fonts('sans')` / `@fonts(['sans', 'mono'])` (renders Vite font preload links & CSS)
+
+## 3. Vite & Fonts
+
+- `@vite('resources/js/app.js')` or `@vite(['resources/css/app.css', 'resources/js/app.js'])`
+- `@viteReactRefresh` (place before `@vite` when using React Fast Refresh)
+- `@fonts` or `@fonts('sans')` / `@fonts(['sans', 'mono'])` (renders Vite font preload links & CSS)

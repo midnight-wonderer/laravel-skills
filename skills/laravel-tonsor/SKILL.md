@@ -27,12 +27,12 @@ Use Blade to compose views, components, layouts, and forms cleanly without diggi
 
 | Goal | Go-to Pattern / Command | Reference |
 | :--- | :--- | :--- |
-| Echo data, JS/JSON, comments, `@use` | `{{ }}`, `{!! !!}`, `@js()`, `@verbatim`, `@use(...)` | [directives.md](./references/directives.md) |
+| Echo data, JS/JSON, `@use`, `@inject` | `{{ }}`, `{!! !!}`, `@js()`, `@verbatim`, `@use(...)`, `@inject` | [directives.md](./references/directives.md) |
 | Conditionals, auth/gates, env, session/context | `@if`, `@auth`, `@can`, `@env`, `@session`, `@context` | [directives.md](./references/directives.md) |
-| Loops, conditional classes, form state attrs | `@forelse` + `$loop`, `@class`, `@checked`, `@bool` | [directives.md](./references/directives.md) |
-| Include subviews or collections | `@include`, `@includeWhen`, `@includeIsolated`, `@each` | [directives.md](./references/directives.md) |
+| Loops, conditional classes, ARIA booleans | `@forelse` + `$loop`, `@class`, `@style`, `@bool` | [directives.md](./references/directives.md) |
+| Include subviews or collections | `@include`, `@includeWhen`, `@includeIsolated`, `@each`, `@once` | [directives.md](./references/directives.md) |
 | Build components, props, `$attributes`, slots | `<x-...>`, `@props`, `@aware`, `<x-slot:name>` | [components.md](./references/components.md) |
-| Page layouts & asset stacks | `<x-layout>` or `@extends`/`@section`/`@yield`, `@stack`, `@vite` | [layouts-and-forms.md](./references/layouts-and-forms.md) |
-| Forms, CSRF, method spoofing, errors | `@csrf`, `@method('PUT')`, `@error('field')`, `old()` | [layouts-and-forms.md](./references/layouts-and-forms.md) |
-| Partial responses, inline render, custom Blade | `@fragment`, `Blade::render()`, `@inject`, `Blade::if()` | [advanced.md](./references/advanced.md) |
-| Scaffold or clear/cache views (non-interactive) | `php artisan make:component Alert -n` / `view:clear` | [advanced.md](./references/advanced.md) |
+| Page layouts, asset stacks, Vite/fonts | `<x-layout>` or `@extends`/`@section`/`@yield`, `@stack`, `@vite` | [layouts-and-stacks.md](./references/layouts-and-stacks.md) |
+| Forms, CSRF, method spoofing, errors, states | `@csrf`, `@method('PUT')`, `@error`, `@checked`, `@selected` | [forms.md](./references/forms.md) |
+| Partial responses, inline render, custom Blade | `@fragment`, `Blade::render()`, `Blade::directive()`, `Blade::if()` | [advanced.md](./references/advanced.md) |
+| Scaffold or cache/clear views (non-interactive) | `php artisan make:view pages.about -n` / `make:component Alert -n` / `view:cache -n` / `view:clear -n` | — |

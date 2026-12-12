@@ -78,17 +78,16 @@
   - `first`, `last`, `even`, `odd`
   - `depth` (nesting level), `parent` (parent `$loop` object)
 
-## 4. Conditional Classes, Styles & HTML Attributes
+## 4. Conditional Classes, Styles & ARIA Booleans
 
 - **`@class` & `@style`:** numeric keys always apply; string keys apply when value is truthy.
   ```blade
   <span @class(['p-4', 'font-bold' => $isActive, 'bg-red-500' => $hasError])></span>
   <span @style(['color: red', 'font-weight: bold' => $isActive])></span>
   ```
-- **Boolean HTML attributes (echo attribute name only when truthy):**
-  - `@checked($cond)`, `@selected($cond)`, `@disabled($cond)`, `@readonly($cond)`, `@required($cond)`
 - **Boolean JS / ARIA string (`true` / `false`):**
   - `<button aria-expanded="@bool($isOpen)">Toggle</button>`
+- For form control state attributes (`@checked`, `@selected`, `@disabled`, `@readonly`, `@required`), see [forms.md](./forms.md).
 
 ## 5. Subviews & Deduplication
 
@@ -110,7 +109,7 @@
   ```
   Pass an explicit key if shared across templates: `@once('chart-js') ... @endonce`.
 
-## 6. PHP Blocks, Imports, Translations & Debug
+## 6. PHP Blocks, Imports, Service Injection & Translations
 
 - **Inline PHP & unsetting:** `@php($i = 0)`, `@php ... @endphp`, `@unset($temp)`
 - **Import classes, functions & constants:**
@@ -120,6 +119,11 @@
   @use('App\Models\{Flight, Airport}')
   @use(function App\Helpers\format_currency, 'money')
   @use(const App\Constants\{MAX_ATTEMPTS, DEFAULT_TIMEOUT})
+  ```
+- **Resolve a container service directly in a view:**
+  ```blade
+  @inject('metrics', 'App\Services\MetricsService')
+  Monthly Revenue: {{ $metrics->monthlyRevenue() }}
   ```
 - **Translations:** `@lang('messages.welcome')`, `@choice('messages.apples', $count)`, or `@lang(['name' => $name]) Hello :name @endlang`
 - **Quick debugging:** `@dump($var)` / `@dd($var)`
